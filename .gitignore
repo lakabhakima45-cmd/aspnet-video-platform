@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+
+# Comptes et vidéos des utilisateurs : ne jamais les envoyer sur GitHub
+App_Data/

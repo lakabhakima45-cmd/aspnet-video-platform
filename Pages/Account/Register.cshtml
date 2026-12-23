@@ -1,0 +1,20 @@
+@page
+@model VideoPlatform.Pages.Account.RegisterModel
+@{ ViewData["Title"] = "Créer un compte"; }
+<h1>Créer un compte</h1>
+<form method="post" class="form">
+    <label asp-for="Name">Nom</label>
+    <input asp-for="Name" autocomplete="name" required>
+    <span class="error" asp-validation-for="Name"></span>
+
+    <label asp-for="Email">E-mail</label>
+    <input asp-for="Email" type="email" autocomplete="email" required>
+    <span class="error" asp-validation-for="Email"></span>
+
+    <label asp-for="Password">Mot de passe (8 caractères minimum)</label>
+    <input asp-for="Password" type="password" autocomplete="new-password" minlength="8" required>
+    <span class="error" asp-validation-for="Password"></span>
+
+    <button class="button">Créer mon compte</button>
+</form>
+<p>Déjà un compte ? <a asp-page="/Account/Login">Se connecter</a></p>

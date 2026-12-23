@@ -1,0 +1,24 @@
+@page
+@model VideoPlatform.Pages.Videos.UploadModel
+@{ ViewData["Title"] = "Ajouter une vidéo"; }
+<h1>Ajouter une vidéo</h1>
+<form method="post" enctype="multipart/form-data" class="form" id="upload" data-max="@VideoFiles.MaxBytes">
+    <label asp-for="Upload">Fichier MP4 ou WebM, 500 Mo au maximum</label>
+    <input asp-for="Upload" type="file" accept=".mp4,.webm" required>
+
+    <label asp-for="Title">Titre (sinon, le nom du fichier)</label>
+    <input asp-for="Title" maxlength="100">
+
+    <label asp-for="Description">Description (facultatif)</label>
+    <textarea asp-for="Description" rows="4" maxlength="2000"></textarea>
+
+    <div id="errors" class="error" role="alert" asp-validation-summary="All"></div>
+    <div id="sending" hidden>
+        <progress max="100" value="0" aria-label="Envoi de la vidéo"></progress>
+        <span role="status"></span>
+    </div>
+    <button class="button">Envoyer</button>
+</form>
+@section Scripts {
+    <script src="~/upload.js" asp-append-version="true"></script>
+}

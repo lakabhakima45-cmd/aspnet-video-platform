@@ -1,0 +1,42 @@
+@page "{id:guid}"
+@model VideoPlatform.Pages.Videos.DetailsModel
+@{ ViewData["Title"] = Model.Video.Title; }
+<p><a asp-page="/Videos/Index">Retour à mes vidéos</a></p>
+<video class="player" src="/media/@Model.Video.Id" controls playsinline></video>
+<div class="heading">
+    <div>
+        <h1>@Model.Video.Title</h1>
+        <p class="muted">Ajoutée le @Model.Video.UploadedAt.ToLocalTime().ToString("d MMMM yyyy 'à' HH:mm"), @Model.Video.Size.ToSize()</p>
+    </div>
+    <a class="button secondary" href="/media/@Model.Video.Id?download=true">Télécharger</a>
+</div>
+@if (Model.Message is not null)
+{
+    <p class="notice" role="status">@Model.Message</p>
+}
+@if (Model.Video.Description != "")
+{
+    <p class="description">@Model.Video.Description</p>
+}
+
+<details open="@(!ViewData.ModelState.IsValid)">
+    <summary>Modifier le titre ou la description</summary>
+    <form method="post" asp-page-handler="Edit" class="form">
+        <label asp-for="Title">Titre</label>
+        <input asp-for="Title" maxlength="100" required>
+        <span class="error" asp-validation-for="Title"></span>
+
+        <label asp-for="Description">Description</label>
+        <textarea asp-for="Description" rows="4" maxlength="2000"></textarea>
+        <span class="error" asp-validation-for="Description"></span>
+
+        <button class="button">Enregistrer</button>
+    </form>
+</details>
+<details>
+    <summary>Supprimer la vidéo</summary>
+    <form method="post" asp-page-handler="Delete" class="form">
+        <p>La vidéo sera supprimée définitivement.</p>
+        <button class="button danger">Supprimer définitivement</button>
+    </form>
+</details>

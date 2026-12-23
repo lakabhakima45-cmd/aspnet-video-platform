@@ -1,0 +1,46 @@
+@page
+@model VideoPlatform.Pages.Videos.IndexModel
+@{ ViewData["Title"] = "Mes vidéos"; }
+<div class="heading">
+    <h1>Mes vidéos</h1>
+    <a class="button" asp-page="/Videos/Upload">Ajouter une vidéo</a>
+</div>
+
+<div class="quota">
+    <progress value="@Model.Used" max="@Model.Quota" aria-label="Espace utilisé"></progress>
+    <span>@Model.Used.ToSize() utilisés sur @Model.Quota.ToSize()</span>
+</div>
+
+@if (Model.Used > 0)
+{
+    <form method="get" class="filters">
+        <input asp-for="Search" type="search" placeholder="Rechercher" aria-label="Rechercher une vidéo">
+        <select asp-for="Sort" aria-label="Trier par">
+            <option value="">Plus récentes</option>
+            <option value="titre">Titre</option>
+            <option value="taille">Taille</option>
+        </select>
+        <button class="button secondary">Afficher</button>
+    </form>
+}
+
+@if (Model.Videos.Count == 0)
+{
+    <p class="empty">
+        @(Model.Used == 0
+            ? "Ton espace est vide. Ajoute ta première vidéo pour commencer."
+            : "Aucune vidéo ne correspond à ta recherche.")
+    </p>
+}
+<ul class="grid">
+    @foreach (var video in Model.Videos)
+    {
+        <li>
+            <a asp-page="/Videos/Details" asp-route-id="@video.Id">
+                <video src="/media/@video.Id#t=0.5" preload="metadata" muted playsinline tabindex="-1"></video>
+                <strong>@video.Title</strong>
+                <small>@video.UploadedAt.ToLocalTime().ToString("d MMMM yyyy"), @video.Size.ToSize()</small>
+            </a>
+        </li>
+    }
+</ul>

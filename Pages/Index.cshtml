@@ -1,0 +1,17 @@
+@page
+@{
+    if (User.Identity?.IsAuthenticated == true)
+    {
+        Response.Redirect("/Videos");
+        return;
+    }
+    ViewData["Title"] = "Accueil";
+}
+<section class="intro">
+    <h1>Tes vidéos, dans un espace rien qu'à toi</h1>
+    <p>Envoie tes fichiers MP4 ou WebM, regarde-les depuis ton navigateur et range-les comme tu veux. Personne d'autre n'y a accès.</p>
+    <p class="actions">
+        <a class="button" asp-page="/Account/Register">Créer un compte</a>
+        <a asp-page="/Account/Login">J'ai déjà un compte</a>
+    </p>
+</section>

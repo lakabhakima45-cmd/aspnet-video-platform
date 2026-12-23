@@ -1,0 +1,19 @@
+@page
+@model VideoPlatform.Pages.Account.LoginModel
+@{ ViewData["Title"] = "Se connecter"; }
+<h1>Se connecter</h1>
+<form method="post" class="form">
+    <div class="error" asp-validation-summary="ModelOnly"></div>
+    <input type="hidden" asp-for="ReturnUrl">
+
+    <label asp-for="Email">E-mail</label>
+    <input asp-for="Email" type="email" autocomplete="email" required>
+    <span class="error" asp-validation-for="Email"></span>
+
+    <label asp-for="Password">Mot de passe</label>
+    <input asp-for="Password" type="password" autocomplete="current-password" required>
+    <span class="error" asp-validation-for="Password"></span>
+
+    <button class="button">Se connecter</button>
+</form>
+<p>Pas encore de compte ? <a asp-page="/Account/Register">Créer un compte</a></p>
