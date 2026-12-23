@@ -1,0 +1,35 @@
+name: Captures d'écran
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  captures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build -c Release
+      - name: Lancer le site
+        run: |
+          nohup dotnet run -c Release --no-build --urls http://localhost:5002 > app.log 2>&1 &
+          for i in $(seq 1 60); do curl -s http://localhost:5002 > /dev/null && break; sleep 2; done
+      - name: Préparer deux vidéos de test
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          ffmpeg -f lavfi -i testsrc2=size=1280x720:rate=25 -t 4 -c:v libx264 -pix_fmt yuv420p demo1.mp4
+          ffmpeg -f lavfi -i smptebars=size=1280x720:rate=25 -t 4 -c:v libx264 -pix_fmt yuv420p demo2.mp4
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python .github/capture.py
+      - name: Enregistrer les captures
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add captures
+          git commit -m "Captures d'écran de la plateforme"
+          git push
